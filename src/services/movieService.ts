@@ -6,16 +6,11 @@ interface MovieArray {
     page: number;
     total_pages: number;
 }
-interface Answer {
-    data: MovieArray;
-    Status: number;
-    StatusText: string;
-}
 
 export default async function fetchMovies(query: string): Promise<Movie[]> {
     const token: string = import.meta.env.VITE_TMDB_TOKEN;
 
-    const response: Answer = await axios.get(
+    const response = await axios.get<MovieArray>(
         `https://api.themoviedb.org/3/search/movie?query=${query}&include_adult=false&language=en-US&page=1`,
         {
             headers: {
