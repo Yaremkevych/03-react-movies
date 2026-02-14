@@ -29,7 +29,6 @@ export default function App() {
             const arr: Movie[] = (await fetchMovies(query)) as Movie[];
             if (arr.length === 0) {
                 toast("No movies found for your request.", {
-                    icon: "😋",
                     style: {
                         borderRadius: "25px",
                         background: "#333",
